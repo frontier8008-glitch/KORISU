@@ -50,11 +50,15 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.35;text-wrap:b
 a{color:var(--forest)}
 :focus-visible{outline:2px solid var(--crust);outline-offset:2px}
 
-/* お知らせ帯 */
-.notice{background:var(--forest);color:var(--paper)}
-.notice .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-block:12px}
-.notice b{font-family:var(--display);font-size:1.05rem;letter-spacing:.06em}
-.notice p{margin:0;font-size:.95rem}
+/* お知らせ */
+#news{padding-block:36px 8px}
+.news-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.news-list li{display:grid;grid-template-columns:7.5em 1fr;gap:4px 18px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.news-list time{color:var(--crust);font-weight:700;font-size:.92rem}
+.news-list h3{font-size:1.1rem;margin-bottom:4px}
+.news-list p{margin:0}
+.news-list strong{color:var(--forest)}
+@media (max-width:560px){.news-list li{grid-template-columns:1fr}}
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -180,19 +184,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <b>こりす</b>
     </a>
     <nav class="links" aria-label="ページ内メニュー">
-      <a href="#new">新作</a><a href="#menu">メニュー</a><a href="#event">出店依頼</a><a href="#access">販売について</a><a class="cta" href="#reserve">予約する</a>
+      <a href="#news">お知らせ</a><a href="#new">新作</a><a href="#menu">メニュー</a><a href="#event">出店依頼</a><a href="#access">販売について</a><a class="cta" href="#reserve">予約する</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <aside class="notice" id="notice" aria-label="お知らせ" data-until="2027-01-13">
-    <div class="wrap">
-      <b>お知らせ　年末年始のお休み</b>
-      <p>年内の販売は<strong>12月25日(金)</strong>まで。<strong>12月26日(土)〜1月5日(火)</strong>はお休みです。新年は<strong>1月6日(水)</strong>から販売します。</p>
-    </div>
-  </aside>
-  <script>(function(){var n=document.getElementById('notice');if(n&&new Date()>=new Date(n.dataset.until+'T00:00:00+09:00'))n.hidden=true})();</script>
   <section class="hero">
     <div class="wrap">
       <div>
@@ -210,6 +207,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="hero-art" role="img" aria-label="バゲットを抱えたリス、こりすの看板キャラクター">
         <div class="stamp"><div>11/30〜<br>バナナ<br>クレープ<small>480円</small></div></div>
       </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head"><h2>お知らせ</h2></div>
+      <ul class="news-list">
+        <li>
+          <time datetime="2026-12-20">2026.12.20</time>
+          <div>
+            <h3>年末年始のお休みについて</h3>
+            <p>年内の販売は<strong>12月25日(金)</strong>までです。<strong>12月26日(土)〜1月5日(火)</strong>はお休みをいただきます。新年は<strong>1月6日(水)</strong>から販売します。来年もこりすをよろしくお願いいたします。</p>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
