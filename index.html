@@ -132,7 +132,7 @@ section{padding-block:48px}
 .gal figure{margin:0;min-width:0}
 .gal img{display:block;width:100%;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
 .gal figcaption{font-size:.88rem;margin-top:6px;display:flex;gap:8px;align-items:baseline}
-.gal figcaption small{font-size:.72rem;color:var(--off);border:1px solid var(--off);border-radius:4px;padding:0 5px}
+.gal figcaption small{white-space:nowrap;flex:none;font-size:.72rem;color:var(--off);border:1px solid var(--off);border-radius:4px;padding:0 5px}
 
 /* reserve */
 .reserve{background:var(--forest);color:var(--paper)}
@@ -247,6 +247,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="sec-head"><h2>ギャラリー</h2><p>これまでに焼いたパンたち</p></div>
       <div class="gal">
+        <figure><img src="img/kinoko-gratin.jpg" alt="きのこグラタン" loading="lazy"><figcaption>きのこグラタン<small>また来年</small></figcaption></figure>
+        <figure><img src="img/kinoko-pizza.jpg" alt="きのこピザ" loading="lazy"><figcaption>きのこピザ<small>また来年</small></figcaption></figure>
+        <figure><img src="img/kabocha-pudding.jpg" alt="かぼちゃプリン" loading="lazy"><figcaption>かぼちゃプリン<small>また来年</small></figcaption></figure>
+        <figure><img src="img/kabocha-terrine.jpg" alt="かぼちゃのチーズテリーヌ" loading="lazy"><figcaption>かぼちゃのチーズテリーヌ<small>また来年</small></figcaption></figure>
         <figure><img src="img/tomato-pizza.jpg" alt="トマトピザ" loading="lazy"><figcaption>トマトピザ<small>お休み中</small></figcaption></figure>
         <figure><img src="img/kurumi-raisin.jpg" alt="胡桃レーズンパンの仕込み。生地一面にレーズンと胡桃" loading="lazy"><figcaption>胡桃レーズンパン（仕込み中）</figcaption></figure>
         <figure><img src="img/ichigo-danish.jpg" alt="いちごデニッシュ。カスタードの上にいちご、粉糖" loading="lazy"><figcaption>いちごデニッシュ</figcaption></figure>
@@ -358,16 +362,10 @@ const NEW=[
  {n:"ミニチョコクロワッサン",d:"アーモンドをのせて焼いた小さなクロワッサンを、チョコレートでたっぷりコーティングしました。350円",t:"新作",c:"#6e3b25",img:"img/mini-choco-croissant.jpg"},
  {n:"あんバターサンド",d:"コッペパンにつぶあんをたっぷりはさみ、厚切りのバターをのせました。380円",t:"11/30〜 販売再開",c:"#c98a45",img:"img/anbutter.jpg"},
  {n:"バナナクレープ",d:"生クリームとバナナ1本を、チョコとカスタードの2種類で包みました。480円",t:"11/30〜 新発売",c:"#e8d39a",img:"img/banana-crepe.jpg"},
- {n:"きのこグラタン",d:"こんがり焼いたパンの器に、きのこたっぷりのグラタンとチーズをのせました。350円",t:"新作",c:"#b08a5a",img:"img/kinoko-gratin.jpg"},
  {n:"りんごデニッシュ",d:"カスタードの上にスライスしたりんごをたっぷり並べ、アプリコットジャムをのせて焼きました。380円",t:"おすすめ",c:"#d8953a",img:"img/ringo-danish.jpg"},
- {n:"かぼちゃプリン",d:"かぼちゃプリン・カスタード・生クリームの三層構造。かぼちゃを練り込んだ生地で包みました。380円",t:"新作",c:"#e8a93a",img:"img/kabocha-pudding.jpg"},
- {n:"かぼちゃのチーズテリーヌ",d:"かぼちゃを練り込んだ黄色いパン生地で、チーズテリーヌを包みました。350円",t:"新作",c:"#d99a4e",img:"img/kabocha-terrine.jpg"},
  {n:"瀬戸内レモンと粒あんのあんぱん",d:"瀬戸内レモンと粒あんを生地に織り込んで焼き上げました。380円",t:"新作",c:"#9a5a6a",img:"img/lemon-anpan.jpg"},
  {n:"栗あんぱん",d:"つぶあんと栗を生地に巻き込んで焼き上げました。380円",t:"秋のおすすめ",c:"#8a4f3a",img:"img/kuri-anpan.jpg"},
  {n:"ごぼうベーコン",d:"ごぼうを丸ごと一本、ベーコンと生地で巻いてチーズをのせて焼きました。330円",t:"おすすめ",c:"#c9955a",img:"img/gobo-bacon.jpg"},
- {n:"きのこピザ",d:"きのこをたっぷりのせ、チーズと黒こしょうで焼き上げたピザパン。350円",t:"おかずパン",c:"#a27a4f",img:"img/kinoko-pizza.jpg"},
- {n:"ごぼうサラダ",d:"シャキシャキのごぼうサラダをはさみました。330円",t:"おかずパン",c:"#8c6a3f"},
- {n:"オニオンベーコン",d:"玉ねぎとベーコンの組み合わせ。300円",t:"おかずパン",c:"#c9955a"},
  {n:"ビーフシチュー",d:"パンの器にビーフシチューと玉ねぎ、チーズをのせて焼きました。380円",t:"11/24〜 秋の新作",c:"#6e3b25",img:"img/beef-stew.jpg"},
  {n:"シャキシャキポテトとベーコンのピザ",d:"薄切りのポテトとベーコンに、チーズと黒こしょう。350円",t:"11/24〜 秋の新作",c:"#d8b060",img:"img/potato-bacon-pizza.jpg"},
  {n:"ポテトサラダ",d:"コッペパンにレタスを敷いて、ハム入りのポテトサラダをたっぷりはさみました。330円",t:"11/24〜 秋の新作",c:"#c9b070",img:"img/potato-salad.jpg"},
@@ -377,11 +375,11 @@ const NEW=[
 // p:null = 価格未掲載, off:true = お休み中
 const MENU={
  "調理パン":[
-  ["チキンカツ",330],["チーズハンバーガー",350],["カツサンド",420],["ビーフシチュー",380,0,"秋の新作、11/24から販売"],["海老マヨ",350],["カレーパン",350],["ごぼうベーコン",330],["ごぼうサラダ",330],["BIGフランク",350],["タルタルフランク",250],["ごまフランク",250],["玉子パン",350],["オニオンベーコン",300],["焼きそばパン",330],["きのこグラタン",350,0,"新作"],["きのこピザ",350],["シャキシャキポテトとベーコンのピザ",350,0,"秋の新作、11/24から販売"],["チーズピザ",350],["塩パン",250,0,"2個入り"],["サラダチキン",300],["ポテトサラダ",330,0,"秋の新作、11/24から販売"],
+  ["チキンカツ",330],["チーズハンバーガー",350],["カツサンド",420],["ビーフシチュー",380,0,"秋の新作、11/24から販売"],["海老マヨ",350],["カレーパン",350],["ごぼうベーコン",330],["ごぼうサラダ",330,1,"また来年つくります"],["BIGフランク",350],["タルタルフランク",250],["ごまフランク",250],["玉子パン",350],["オニオンベーコン",300,1,"また来年つくります"],["焼きそばパン",330],["きのこグラタン",350,1,"また来年つくります"],["きのこピザ",350,1,"また来年つくります"],["シャキシャキポテトとベーコンのピザ",350,0,"秋の新作、11/24から販売"],["チーズピザ",350],["塩パン",250,0,"2個入り"],["サラダチキン",300],["ポテトサラダ",330,0,"秋の新作、11/24から販売"],
   ["トマトピザ",350,1],["かぼちゃのピザ",350,1],["ブリカツサンド",420,1],["海老カツ",380,1],["エビチリドック",380,1],["クリームコロッケ",330,1],["アスパラベーコン",300,1],["ブロッコリーとベーコン",350,1],["茄子ベーコン",350,1]
  ],
  "菓子パン":[
-  ["かぼちゃプリン",380,0,"新作　かぼちゃプリン・カスタード・生クリームの三層構造"],["かぼちゃのチーズテリーヌ",350,0,"新作"],["レーズンパン",380,0,"1本の4分の1カット"],["シナモンジャムとリンゴのクリームパン",380,0,"秋の新作、11/24から販売"],["モンブラン",350,0,"新作"],["チョコだるま",330],["クリームだるま",330],["瀬戸内レモンと粒あんのあんぱん",380,0,"新作"],["栗あんぱん",380],["粒あんパン",280],["ごまあんパン",280],["こしあんぱん",280],["あんバターサンド",380,0,"11/30から販売再開"],["チョコバナナ",330,1],["カスタードバナナ",330,1],["抹茶クリームと粒あん",null,1],["三色豆パン",null,1]
+  ["かぼちゃプリン",380,1,"また来年つくります"],["かぼちゃのチーズテリーヌ",350,1,"また来年つくります"],["レーズンパン",380,0,"1本の4分の1カット"],["シナモンジャムとリンゴのクリームパン",380,0,"秋の新作、11/24から販売"],["モンブラン",350,0,"新作"],["チョコだるま",330],["クリームだるま",330],["瀬戸内レモンと粒あんのあんぱん",380,0,"新作"],["栗あんぱん",380],["粒あんパン",280],["ごまあんパン",280],["こしあんぱん",280],["あんバターサンド",380,0,"11/30から販売再開"],["チョコバナナ",330,1],["カスタードバナナ",330,1],["抹茶クリームと粒あん",null,1],["三色豆パン",null,1]
  ],
  "クレープ":[
   ["バナナクレープ（チョコ）",480,0,"生クリーム＋バナナ1本、11/30から販売"],["バナナクレープ（カスタード）",480,0,"生クリーム＋バナナ1本、11/30から販売"]
@@ -405,7 +403,7 @@ function renderMenu(){
   const showOff=$("#showOff").checked;
   $("#menuBody").innerHTML=Object.entries(MENU).filter(([k])=>cat==="すべて"||k===cat).map(([k,items])=>{
     const avail=items.filter(i=>!i[2]).length;
-    const rows=items.filter(i=>showOff||!i[2]).map(([n,p,off,sub])=>`<li class="${off?'off':''}"><span class="nm">${esc(n)}${sub?`<small>${esc(sub)}</small>`:""}</span><span class="dots"></span>${off?'<span class="badge">お休み中</span>':p==null?'<span class="badge">価格はお問い合わせ</span>':`<span class="pr">${p}</span>`}</li>`).join("");
+    const rows=items.filter(i=>showOff||!i[2]).map(([n,p,off,sub])=>`<li class="${off?'off':''}"><span class="nm">${esc(n)}${sub?`<small>${esc(sub)}</small>`:""}</span><span class="dots"></span>${off?`<span class="badge">${/また来年/.test(sub||"")?"今季終売":"お休み中"}</span>`:p==null?'<span class="badge">価格はお問い合わせ</span>':`<span class="pr">${p}</span>`}</li>`).join("");
     return `<div class="menu-cat"><h3>${k}<small>販売中 ${avail}品</small></h3><ul class="menu-list">${rows}</ul></div>`;
   }).join("");
 }
