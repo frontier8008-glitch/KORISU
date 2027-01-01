@@ -499,7 +499,19 @@ $("#addline").onclick=()=>addLine();
 addLine("カツサンド",2);addLine("シナモンロール",3);
 
 // 次の平日を既定に
-(function(){const d=new Date();do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);$("#rdate").value=d.toISOString().slice(0,10);$("#rdate").min=new Date().toISOString().slice(0,10)})();
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+// お店の長期休み [最初の日, 最後の日]
+const BREAKS=[["2026-12-26","2027-01-05"]];
+// 祝日（2027年）
+const HOLIDAYS=["2027-01-01","2027-01-11","2027-02-11","2027-02-23","2027-03-22","2027-04-29","2027-05-03","2027-05-04","2027-05-05","2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"];
+const jp=s=>`${+s.slice(5,7)}月${+s.slice(8)}日`;
+function closedReason(s){const w=new Date(s+"T00:00").getDay(),b=BREAKS.find(x=>s>=x[0]&&s<=x[1]);
+  if(b)return `${jp(b[0])}〜${jp(b[1])}はお休みです。別の日を選んでください。`;
+  if(w===0||w===6)return "土日はお休みです。平日の日付を選んでください。";
+  if(HOLIDAYS.includes(s))return `${jp(s)}は祝日でお休みです。別の日を選んでください。`;
+  return ""}
+(function(){const d=new Date(),t=ymd(d),b=BREAKS.find(x=>t>=x[0]&&t<=x[1]);do{d.setDate(d.getDate()+1)}while(closedReason(ymd(d)));$("#rdate").value=ymd(d);$("#rdate").min=b?ymd(d):t})();
+$("#rdate").addEventListener("change",()=>{const m=$("#rdate").value&&closedReason($("#rdate").value);$("#rerr").textContent=m||"";$("#rerr").hidden=!m;if(m)$("#outWrap").hidden=true});
 
 $("#rform").addEventListener("submit",e=>{
   e.preventDefault();const err=$("#rerr");err.hidden=true;
@@ -508,7 +520,7 @@ $("#rform").addEventListener("submit",e=>{
   if(!name)msg.push("お名前を入力してください。");
   if(!tel)msg.push("折り返し用の電話番号を入力してください。");
   if(!date)msg.push("受け取り日を選んでください。");
-  else{const w=new Date(date+"T00:00").getDay();if(w===0||w===6)msg.push("土日はお休みです。平日の日付を選んでください。");}
+  else{const m=closedReason(date);if(m)msg.push(m)}
   if(!L.length)msg.push("商品を1つ以上選んでください。");
   if(msg.length){err.textContent=msg.join(" ");err.hidden=false;$("#outWrap").hidden=true;return}
   const wd="日月火水木金土"[new Date(date+"T00:00").getDay()];
