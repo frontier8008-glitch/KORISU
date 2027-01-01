@@ -176,6 +176,31 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 
+<!-- 冬のデザインここから（春になったら「冬の」と書かれた3か所を消せば元に戻る） -->
+<style id="winter">
+/* 雪の朝の白 + 冬の夜空の紺 + パンの焼き色 */
+:root{--paper:#f5f8fb;--kraft:#dfe9f2;--ink:#1c2a3a;--muted:#556679;--crust:#a65a1c;--forest:#22466b;--line:#c8d6e3;--card:#ffffff;--off:#8797a7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#101a27;--kraft:#182536;--ink:#e8eff6;--muted:#a5b6c7;--crust:#f0b070;--forest:#9cc4e8;--line:#2b3c50;--card:#1b2a3c;--off:#74879b}}
+:root[data-theme="dark"]{--paper:#101a27;--kraft:#182536;--ink:#e8eff6;--muted:#a5b6c7;--crust:#f0b070;--forest:#9cc4e8;--line:#2b3c50;--card:#1b2a3c;--off:#74879b}
+.hero{--ink:#f6f9fc;--muted:#cfdeec;--crust:#ffca8a;--forest:#ffca8a;--line:rgb(255 255 255/.28);--card:rgb(255 255 255/.1);
+  position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(#14294a,#2b5480 62%,#6f9bc0);padding-block:56px 150px}
+.hero .wrap{position:relative;z-index:2}
+.hero .scene{position:absolute;inset:auto 0 -1px;width:100%;height:150px;display:block}
+.hero .scene .far{fill:#a9c6de}.hero .scene .tree{fill:#23486d}.hero .scene .snow{fill:var(--ground)}
+:root{--ground:#f5f8fb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#101a27}}
+:root[data-theme="dark"]{--ground:#101a27}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-art{box-shadow:0 0 0 7px rgb(255 255 255/.9),0 16px 40px rgb(6 18 36/.4)}
+.hero-art .stamp{background:#fff6e8;color:#8a4512}
+.item{box-shadow:0 1px 0 var(--line)}
+.reserve{--paper:#f5f8fb;background:#1d3d60;color:#f5f8fb}
+.reserve .panel{--paper:#f5f8fb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .reserve .panel{--paper:#101a27}}
+:root[data-theme="dark"] .reserve .panel{--paper:#101a27}
+.primary{background:#a65a1c}
+@media (max-width:760px){.hero{padding-block:36px 110px}.hero .scene{height:100px}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -192,6 +217,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main id="top">
   <section class="hero">
+    <!-- 冬の背景（手稲山と雪原） -->
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <svg class="scene" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="far" d="M0 96L150 70L290 84L470 40L560 22L640 14L700 24L800 52L930 74L1080 58L1230 82L1440 64V150H0Z"/>
+      <path class="tree" d="M40 56L48 84L32 84ZM40 72L51 101L29 101ZM40 87L54 118L26 118ZM78 38L89 76L67 76ZM78 59L94 98L62 98ZM78 80L97 122L59 122ZM122 70L129 95L115 95ZM122 84L132 110L112 110ZM122 98L135 126L109 126ZM330 72L336 94L324 94ZM330 84L339 107L321 107ZM330 96L341 120L319 120ZM362 52L370 82L354 82ZM362 68L374 100L350 100ZM362 85L377 118L347 118ZM820 52L828 79L812 79ZM820 67L831 95L809 95ZM820 82L834 112L806 112ZM856 24L867 64L845 64ZM856 46L872 87L840 87ZM856 68L876 112L836 112ZM900 56L907 82L893 82ZM900 70L911 98L889 98ZM900 85L913 114L887 114ZM1180 68L1186 90L1174 90ZM1180 80L1189 104L1171 104ZM1180 93L1192 118L1168 118ZM1290 30L1302 71L1278 71ZM1290 53L1307 96L1273 96ZM1290 76L1311 122L1269 122ZM1334 62L1342 91L1326 91ZM1334 78L1346 108L1322 108ZM1334 94L1349 126L1319 126ZM1390 50L1400 85L1380 85ZM1390 70L1404 106L1376 106ZM1390 89L1408 128L1372 128Z"/>
+      <path class="snow" d="M0 112C200 92 380 128 620 116S1040 96 1200 114S1380 122 1440 112V151H0Z"/>
+    </svg>
+
     <div class="wrap">
       <div>
         <div class="eyebrow">札幌・手稲のパンの移動販売専門店</div>
@@ -455,5 +488,18 @@ document.querySelectorAll("button[data-copy]").forEach(b=>b.onclick=()=>copyText
 $("#copyOut").onclick=e=>copyText($("#out").textContent,e.currentTarget);
 </script>
 
+<!-- 冬の雪 -->
+<script>
+(()=>{const c=document.getElementById("snow"),h=c.parentElement,x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,f=[],on=true,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=h.clientWidth;H=h.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const n=Math.min(110,Math.round(W*H/7500));f=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,p:Math.random()*6.3}));draw(0)}
+function draw(dt){x.clearRect(0,0,W,H);for(const s of f){s.y+=(10+s.r*13)*dt;s.p+=dt*.7;s.x+=Math.sin(s.p)*9*dt;if(s.y>H+4){s.y=-4;s.x=Math.random()*W}
+  x.globalAlpha=.35+s.r*.18;x.fillStyle="#fff";x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()}}
+function tick(t){if(!on)return;draw(Math.min(.05,(t-last)/1000));last=t;requestAnimationFrame(tick)}
+size();new ResizeObserver(()=>{if(h.clientWidth!==W||h.clientHeight!==H)size()}).observe(h);
+if(still)return;on=false;
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(tick)}else if(!v)on=false}).observe(h)})();
+</script>
 </body>
 </html>
