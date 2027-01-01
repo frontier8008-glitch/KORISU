@@ -191,6 +191,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#101a27}}
 :root[data-theme="dark"]{--ground:#101a27}
 #snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.van{position:absolute;left:0;bottom:6px;width:100%;z-index:3;pointer-events:none;animation:drive 22s linear -9s infinite}
+.van svg{display:block;width:215px;height:auto;overflow:visible}
+.van .wh{animation:spin .9s linear infinite}
+.van .bd{animation:bump .7s ease-in-out infinite}
+.van .puff{animation:puff .8s ease-out infinite}
+@keyframes drive{from{transform:translateX(-230px)}to{transform:translateX(calc(100% + 20px))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bump{50%{transform:translateY(-1.6px)}}
+@keyframes puff{from{opacity:.9;transform:none}to{opacity:0;transform:translate(-14px,-7px)}}
+@media (max-width:760px){.van{animation-duration:13s;animation-delay:-5s;bottom:3px}.van svg{width:160px}}
+@media (prefers-reduced-motion:reduce){.van,.van .wh,.van .bd,.van .puff{animation:none}.van{transform:translateX(8%)}}
 .hero-art{box-shadow:0 0 0 7px rgb(255 255 255/.9),0 16px 40px rgb(6 18 36/.4)}
 .hero-art .stamp{background:#fff6e8;color:#8a4512}
 .item{box-shadow:0 1px 0 var(--line)}
@@ -224,6 +235,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <path class="tree" d="M40 56L48 84L32 84ZM40 72L51 101L29 101ZM40 87L54 118L26 118ZM78 38L89 76L67 76ZM78 59L94 98L62 98ZM78 80L97 122L59 122ZM122 70L129 95L115 95ZM122 84L132 110L112 110ZM122 98L135 126L109 126ZM330 72L336 94L324 94ZM330 84L339 107L321 107ZM330 96L341 120L319 120ZM362 52L370 82L354 82ZM362 68L374 100L350 100ZM362 85L377 118L347 118ZM820 52L828 79L812 79ZM820 67L831 95L809 95ZM820 82L834 112L806 112ZM856 24L867 64L845 64ZM856 46L872 87L840 87ZM856 68L876 112L836 112ZM900 56L907 82L893 82ZM900 70L911 98L889 98ZM900 85L913 114L887 114ZM1180 68L1186 90L1174 90ZM1180 80L1189 104L1171 104ZM1180 93L1192 118L1168 118ZM1290 30L1302 71L1278 71ZM1290 53L1307 96L1273 96ZM1290 76L1311 122L1269 122ZM1334 62L1342 91L1326 91ZM1334 78L1346 108L1322 108ZM1334 94L1349 126L1319 126ZM1390 50L1400 85L1380 85ZM1390 70L1404 106L1376 106ZM1390 89L1408 128L1372 128Z"/>
       <path class="snow" d="M0 112C200 92 380 128 620 116S1040 96 1200 114S1380 122 1440 112V151H0Z"/>
     </svg>
+
+    <!-- 移動販売車 -->
+    <div class="van" role="img" aria-label="雪道を走るこりすの移動販売車">
+      <svg viewBox="-34 0 290 116" aria-hidden="true">
+        <defs><linearGradient id="beam"><stop stop-color="#ffe9b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
+        <clipPath id="face"><circle cx="38" cy="52" r="15"/></clipPath></defs>
+        <path d="M186 76L254 66V106L186 84Z" fill="url(#beam)"/>
+        <g class="puff" fill="#fff"><circle cx="14" cy="106" r="5"/><circle cx="2" cy="103" r="4"/><circle cx="-10" cy="107" r="3"/></g>
+        <g class="bd">
+          <path d="M12 98V30Q12 17 26 17H140Q151 17 157 27L176 59Q187 62 188 74V98Z" fill="#fbfcfd" stroke="#8fa0b1" stroke-width="1.5"/>
+          <path d="M12 82H188V94Q188 99 183 99H17Q12 99 12 94Z" fill="#a65a1c"/>
+          <path d="M150 27L168 58H156L143 27Z" fill="#3f5d78"/>
+          <path d="M116 28H138L150 58H116Z" fill="#54738f"/>
+          <path d="M121 32H130L124 54H121Z" fill="#fff" opacity=".28"/>
+          <path d="M111 22V97M153 62V90" stroke="#b9c5d0" stroke-width="1.5" fill="none"/>
+          <path d="M118 67H127" stroke="#8fa0b1" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M152 52h6v9h-6z" fill="#2b3947"/>
+          <image href="img/korisu-icon.jpg" x="23" y="37" width="30" height="30" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice"/>
+          <circle cx="38" cy="52" r="15" fill="none" stroke="#a65a1c" stroke-width="2"/>
+          <text x="82" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#22466b" style="font-family:var(--display)">こりす</text>
+          <text x="82" y="68" text-anchor="middle" font-size="8" font-weight="700" fill="#a65a1c" style="font-family:var(--body)">焼きたてパン</text>
+          <rect x="179" y="70" width="8" height="10" rx="3" fill="#ffe08a"/><rect x="12" y="62" width="4" height="14" rx="1.5" fill="#d2453a"/>
+          <path d="M20 19Q24 9 44 11T84 9T118 10T146 19Q120 22 84 20T20 19Z" fill="#fff" stroke="#d5e0ea" stroke-width="1"/>
+        </g>
+        <g transform="translate(44 97)"><circle r="15" fill="#1d242c"/><g class="wh"><circle r="8.5" fill="#cfd8e0"/><path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke="#7d8a97" stroke-width="1.6"/></g><circle r="2.4" fill="#5b6773"/></g><g transform="translate(154 97)"><circle r="15" fill="#1d242c"/><g class="wh"><circle r="8.5" fill="#cfd8e0"/><path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke="#7d8a97" stroke-width="1.6"/></g><circle r="2.4" fill="#5b6773"/></g>
+      </svg>
+    </div>
 
     <div class="wrap">
       <div>
